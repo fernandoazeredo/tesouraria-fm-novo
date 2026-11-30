@@ -151,7 +151,7 @@ export function IncomingCreditsPage() {
       {canUpload && <div className="icp-actions">
         <label className={`icp-upload ${busy ? 'busy' : ''}`}><Upload size={18} /> Extrato Bancário
           <input type="file" accept=".ofx" hidden disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void upload(f) }} /></label>
-        <button type="button" className="icp-clear" disabled={busy || !current} onClick={() => void clearStatement()}><Trash2 size={18} /> Apagar Extrato</button>
+        <button type="button" className="icp-clear" title={current ? "Apagar o extrato vigente" : "Nenhum extrato para apagar"} disabled={busy || !current} onClick={() => void clearStatement()}><Trash2 size={18} /> Apagar Extrato</button>
       </div>}
     </div>
     {error && <p className="icp-msg error" role="alert">{error}</p>}
