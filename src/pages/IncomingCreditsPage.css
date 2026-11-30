@@ -56,6 +56,6 @@
 .icp-unlink { margin-left: 8px; border: 1px solid var(--expense, #c9363d); color: var(--expense, #c9363d); background: transparent; border-radius: 6px; font-size: 11px; font-weight: 700; padding: 1px 6px; cursor: pointer; }
 .icp-actions { display: flex; gap: 10px; align-items: center; align-self: flex-end; flex-wrap: nowrap; }
 @media (max-width: 640px) { .icp-actions { flex-wrap: wrap; } }
-.icp-clear { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 12px; background: transparent; color: #d64545; border: 1.5px solid #d64545; font-weight: 800; font-size: 14px; cursor: pointer; white-space: nowrap; font-family: inherit; }
-.icp-clear:hover:not(:disabled) { background: #d64545; color: #fff; }
-.icp-clear:disabled { opacity: .4; cursor: default; }
+.icp-clear { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 12px; background: #d32f2f; color: #fff; border: none; font-weight: 800; font-size: 14px; cursor: pointer; white-space: nowrap; font-family: inherit; }
+.icp-clear:hover:not(:disabled) { background: #b71c1c; }
+.icp-clear:disabled { background: #d32f2f; color: #fff; opacity: .7; cursor: not-allowed; }
