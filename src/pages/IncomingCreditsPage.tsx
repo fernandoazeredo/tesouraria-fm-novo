@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { addDoc, collection, deleteField, doc, onSnapshot, serverTimestamp, writeBatch, type DocumentData } from 'firebase/firestore'
 import type { Timestamp } from 'firebase/firestore'
-import { CheckCircle2, Clock3, Landmark, Upload } from 'lucide-react'
+import { CheckCircle2, Clock3, Landmark, Trash2, Upload } from 'lucide-react'
 import { db } from '../lib/firebase'
 import { useAuth } from '../auth/AuthContext'
 import { parseOfx, readOfxFile } from '../lib/ofx'
@@ -26,7 +26,9 @@ export function IncomingCreditsPage() {
   const { rows: credits, error } = useLive<IncomingCredit>('bankCredits')
   const { rows: receivables } = useLive('receivables')
   const { rows: imports } = useLive('bankCreditImports')
-  const current = imports.find((item) => item.id === 'current') as (AnyRecord & { creditIds?: string[]; uploadedAt?: Timestamp }) | undefined
+  const currentDoc = imports.find((item) => item.id === 'current') as (AnyRecord & { creditIds?: string[]; uploadedAt?: Timestamp }) | undefined
+  // Extrato apagado = documento 'current' sem entradas.
+  const current = currentDoc && (currentDoc.creditIds?.length ?? 0) > 0 ? currentDoc : undefined
   const currentIds = useMemo(() => new Set(current?.creditIds || []), [current])
   const shown = useMemo(() => credits.filter((c) => currentIds.has(c.id)), [credits, currentIds])
   const uploadedAt = current?.uploadedAt?.toDate?.()
@@ -84,6 +86,28 @@ export function IncomingCreditsPage() {
     } finally { setBusy(false) }
   }
 
+  async function clearStatement() {
+    if (!profile || !current) return
+    const linkedCount = shown.filter((c) => c.matchedReceivableId).length
+    if (!window.confirm(`Apagar o extrato vigente (${String(current.fileName || '')}, enviado em ${uploadedAt ? uploadedAt.toLocaleString('pt-BR') : '—'})?\n\nAs entradas não vinculadas saem da tela.${linkedCount ? ` ${linkedCount} ${linkedCount === 1 ? 'entrada já vinculada continua guardada' : 'entradas já vinculadas continuam guardadas'} na receita.` : ''}\nNenhuma receita é alterada.`)) return
+    setBusy(true); setMessage('')
+    try {
+      const toDelete = credits.filter((c) => !c.matchedReceivableId)
+      for (let i = 0; i < toDelete.length; i += 400) {
+        const batch = writeBatch(db)
+        toDelete.slice(i, i + 400).forEach((c) => batch.delete(doc(db, 'bankCredits', c.id)))
+        await batch.commit()
+      }
+      const meta = writeBatch(db)
+      meta.set(doc(db, 'bankCreditImports', 'current'), { fileName: '', uploadedAt: serverTimestamp(), uploadedBy: profile.uid, uploadedByName: profile.displayName ?? profile.email ?? '', creditIds: [], count: 0, total: 0, periodStart: '', periodEnd: '' })
+      await meta.commit()
+      await audit('Extrato de entradas apagado', `${String(current.fileName || '')} · ${Number(current.count || 0)} entradas`)
+      setMessage('Extrato apagado.')
+    } catch {
+      setMessage('Não foi possível apagar o extrato. Atualize a página e tente de novo.')
+    } finally { setBusy(false) }
+  }
+
   async function confirm(receivable: AnyRecord, credit: IncomingCredit) {
     if (!profile) return
     const label = String(receivable.processo || receivable.reclamante || receivable.descricao || receivable.id)
@@ -124,8 +148,11 @@ export function IncomingCreditsPage() {
     <div className="page-heading">
       <div><span className="eyebrow">Receitas</span><h1>Confirmação de Entradas</h1>
         <p>Entradas do extrato Itaú (OFX). Confirme aqui as receitas previstas que caíram na conta: elas passam direto a Recebidas.</p></div>
-      {canUpload && <label className={`icp-upload ${busy ? 'busy' : ''}`}><Upload size={18} /> Extrato Bancário
-        <input type="file" accept=".ofx" hidden disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void upload(f) }} /></label>}
+      {canUpload && <div className="icp-actions">
+        <label className={`icp-upload ${busy ? 'busy' : ''}`}><Upload size={18} /> Extrato Bancário
+          <input type="file" accept=".ofx" hidden disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void upload(f) }} /></label>
+        <button type="button" className="icp-clear" disabled={busy || !current} onClick={() => void clearStatement()}><Trash2 size={18} /> Apagar Extrato</button>
+      </div>}
     </div>
     {error && <p className="icp-msg error" role="alert">{error}</p>}
     {message && <p className="icp-msg" role="status">{message}</p>}
