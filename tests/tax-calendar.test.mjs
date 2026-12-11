@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { classifyExpense, calendarItems, availableYears, irpjMonthlyProvision } from '../src/lib/taxCalendar.ts'
+import { classifyExpense, calendarItems, availableYears, defaultYear, irpjMonthlyProvision } from '../src/lib/taxCalendar.ts'
 import { effectiveView } from '../src/lib/permissionCatalog.ts'
 
 const admin = 'fernandoazeredo64@gmail.com', director = 'flavio.marques@marquesemuller.adv.br'
@@ -24,6 +24,27 @@ test('Contas a pagar ficam no grupo do Plano de Contas', () => {
   assert.deepEqual(classifyExpense({ id: 'd', fornecedor: 'Fornecedor sem conta' }), { bloco: 'conta', grupo: 'Outras contas' })
 })
 
+test('Só impostos: contas a pagar ficam fora (estão no Calendário Financeiro)', () => {
+  const items = calendarItems([
+    { id: 'i', status: 'pago', paymentDate: '2027-03-20', valorTotal: 500, expenseAccountCode: '4.03.05', fornecedor: 'FGTS' },
+    { id: 'c', status: 'pago', paymentDate: '2027-03-05', valorTotal: 3000, expenseAccountCode: '4.07.04', fornecedor: 'Condomínio' },
+  ])
+  assert.deepEqual(items.map(item => item.id), ['i'])
+})
+
+test('Começa em 2027: lançamentos de 2026 ficam fora e as abas de ano são criadas sozinhas', () => {
+  const items = calendarItems([
+    { id: 'old', status: 'pago', paymentDate: '2026-07-30', valorTotal: 1000, expenseAccountCode: '4.01.02', fornecedor: 'DARF IRPJ' },
+    { id: 'fut', status: 'agendado', paymentDate: '2029-01-30', valorTotal: 1000, expenseAccountCode: '4.01.02', fornecedor: 'DARF IRPJ' },
+  ])
+  assert.deepEqual(items.map(item => item.id), ['fut'])
+  assert.deepEqual(availableYears([], 2026), [2027])
+  assert.deepEqual(availableYears([], 2028), [2027, 2028])
+  assert.deepEqual(availableYears(items, 2027), [2027, 2028, 2029])
+  assert.equal(defaultYear(2026), 2027)
+  assert.equal(defaultYear(2028), 2028)
+})
+
 test('Pago entra com data real; aprovado/agendado vira previsto; rascunho fica fora', () => {
   const items = calendarItems([
     { id: 'p', status: 'pago', paymentDate: '2027-01-29', valorTotal: 150000, expenseAccountCode: '4.01.02', fornecedor: 'DARF IRPJ/CSLL' },
@@ -32,15 +53,15 @@ test('Pago entra com data real; aprovado/agendado vira previsto; rascunho fica f
     { id: 's', status: 'pago', valorTotal: 10 },
   ])
   assert.deepEqual(items.map(item => [item.id, item.etapa, item.year, item.month, item.day]), [['p', 'pago', 2027, 1, 29], ['q', 'previsto', 2027, 2, 20]])
-  assert.deepEqual(availableYears(items, 2026), [2026, 2027])
+  assert.deepEqual(availableYears(items, 2026), [2027])
 })
 
 test('Provisão de IRPJ/CSLL usa a média das guias trimestrais ÷ 3', () => {
   const items = calendarItems([
-    { id: '1', status: 'pago', paymentDate: '2026-07-30', valorTotal: 147578.99, expenseAccountCode: '4.01.02', fornecedor: 'DARF IRPJ CSLL 1º tri' },
-    { id: '2', status: 'pago', paymentDate: '2026-07-30', valorTotal: 209591.12, expenseAccountCode: '4.01.02', fornecedor: 'DARF IRPJ CSLL 2º tri' },
+    { id: '1', status: 'pago', paymentDate: '2027-07-30', valorTotal: 147578.99, expenseAccountCode: '4.01.02', fornecedor: 'DARF IRPJ CSLL 1º tri' },
+    { id: '2', status: 'pago', paymentDate: '2027-07-30', valorTotal: 209591.12, expenseAccountCode: '4.01.02', fornecedor: 'DARF IRPJ CSLL 2º tri' },
   ])
-  assert.equal(irpjMonthlyProvision(items, 2026), 59528.35)
+  assert.equal(irpjMonthlyProvision(items, 2027), 59528.35)
 })
 
 test('Menu exclusivo: padrão Fernando e Flávio; Fernando pode liberar para qualquer perfil', () => {

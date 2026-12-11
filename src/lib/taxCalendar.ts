@@ -1,4 +1,5 @@
-/** Calendário Tributário e Contas a Pagar — lógica pura (sem Firebase). Lê as despesas já lançadas no app. */
+/** Calendário Tributário — lógica pura (sem Firebase). Lê as despesas já lançadas no app e mantém só os impostos, de 2027 em diante. */
+export const FIRST_YEAR = 2027
 export type ExpenseRow = { id: string } & Record<string, any>
 export type Bloco = 'imposto' | 'conta'
 export type Etapa = 'pago' | 'previsto'
@@ -72,15 +73,23 @@ export function calendarItems(expenses: ExpenseRow[]): CalendarItem[] {
     const value = numberOf(item.valorTotal)
     if (!date || !value) continue
     const [year, month, day] = date.split('-').map(Number)
+    if (year < FIRST_YEAR) continue
     const { bloco, grupo } = classifyExpense(item)
+    if (bloco !== 'imposto') continue
     out.push({ id: item.id, date, year, month, day, value, bloco, grupo, etapa, descricao: String(item.fornecedor || item.nome || 'Despesa'), conta: [accountCodeOf(item), accountNameOf(item)].filter(Boolean).join(' - ') })
   }
   return out.sort((a, b) => a.date.localeCompare(b.date) || b.value - a.value)
 }
 
-/** Anos com lançamentos, sempre incluindo o ano atual. */
+/** Abas de ano criadas sozinhas: de 2027 até o ano atual ou o último ano com imposto lançado. */
 export function availableYears(items: CalendarItem[], currentYear: number) {
-  return Array.from(new Set([...items.map(item => item.year), currentYear])).sort((a, b) => a - b)
+  const last = Math.max(FIRST_YEAR, currentYear, ...items.map(item => item.year))
+  return Array.from({ length: last - FIRST_YEAR + 1 }, (_, index) => FIRST_YEAR + index)
+}
+
+/** Ano aberto ao entrar: o atual, ou 2027 enquanto ele não chega. */
+export function defaultYear(currentYear: number) {
+  return Math.max(FIRST_YEAR, currentYear)
 }
 
 export function sumBy(items: CalendarItem[], predicate: (item: CalendarItem) => boolean) {

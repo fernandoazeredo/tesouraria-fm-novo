@@ -110,7 +110,7 @@ const menu: MenuItem[] = [
   { to: '/contabilidade', label: 'Contabilidade', icon: Calculator, roles: ['master', 'diretor', 'gerente', 'tesouraria'] },
   { to: '/calendario-financeiro', label: 'Calendário Financeiro', icon: CalendarDays, roles: ['master', 'diretor', 'gerente', 'tesouraria'] },
   { to: '/fluxo-caixa', label: 'Fluxo de Caixa', icon: Wallet, roles: ['master', 'diretor'] },
-  { to: '/calendario-tributario', label: 'Calendário Tributário e Contas a Pagar', icon: CalendarCheck, roles: ['master', 'diretor', 'gerente', 'tesouraria', 'operador'] },
+  { to: '/calendario-tributario', label: 'Calendário Tributário', icon: CalendarCheck, roles: ['master', 'diretor', 'gerente', 'tesouraria', 'operador'] },
   { to: '/conciliacao-bancaria', label: 'Conciliação Bancária', icon: Landmark, roles: ['master', 'diretor', 'gerente', 'tesouraria'] },
   { to: '/documentos', label: 'Arquivo de Documentos', icon: FolderArchive, roles: ['master', 'diretor', 'gerente', 'tesouraria', 'operador'] },
   { to: '/usuarios', label: 'Usuários', icon: Users, roles: ['master'] },
