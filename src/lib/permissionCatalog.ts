@@ -1,5 +1,6 @@
 // Catálogo de módulos utilizado pelo futuro painel. Não altera a autorização em produção.
 export const PERMISSION_SCHEMA_VERSION = 1
+/** A ordem das chaves é a ordem do menu lateral e da tela de permissões. */
 export const modulePaths = {
   dashboard: '/', despesas: '/despesas', receitas: '/alvaras',
   conferencia_entradas: '/conferencia-entradas',
@@ -8,8 +9,9 @@ export const modulePaths = {
   tesouraria: '/tesouraria', aprovacoes: '/aprovacoes',
   dre: '/dre-gerencial', plano_contas: '/plano-contas',
   contabilidade: '/contabilidade', calendario: '/calendario-financeiro',
+  fluxo_caixa: '/fluxo-caixa',
   calendario_tributario: '/calendario-tributario',
-  fluxo_caixa: '/fluxo-caixa', conciliacao: '/conciliacao-bancaria',
+  conciliacao: '/conciliacao-bancaria',
   documentos: '/documentos', usuarios: '/usuarios',
   auditoria: '/auditoria', utilitarios: '/utilitarios',
   configuracoes: '/configuracoes', ia: '/ia',
