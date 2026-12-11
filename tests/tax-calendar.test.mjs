@@ -69,3 +69,12 @@ test('Menu exclusivo: padrão Fernando e Flávio; Fernando pode liberar para qua
   assert.equal(effectiveView('calendario_tributario', 'tesouraria', 'socorro@marquesemuller.adv.br', null, admin, director), false)
   assert.equal(effectiveView('calendario_tributario', 'tesouraria', 'socorro@marquesemuller.adv.br', { schemaVersion: 1, modules: { calendario_tributario: { ver: true } } }, admin, director), true)
 })
+
+test('Tela de permissões segue a ordem do menu lateral', async () => {
+  const { modulePaths } = await import('../src/lib/permissionCatalog.ts')
+  const fs = await import('node:fs')
+  const app = fs.readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
+  const menuOrder = [...app.matchAll(/\{ to: '([^']+)', label:/g)].map(m => m[1])
+  const permOrder = Object.values(modulePaths)
+  assert.deepEqual(permOrder, menuOrder.filter(path => permOrder.includes(path)))
+})
