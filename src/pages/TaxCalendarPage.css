@@ -1,0 +1,79 @@
+.tax-cal{display:grid;gap:18px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;grid-template-columns:minmax(0,1fr)}
+.tax-cal > *{min-width:0;max-width:100%;box-sizing:border-box}
+.tax-cal .page-card{padding:20px}
+.tax-cal h2{font-size:18px;margin:0 0 12px}
+.tax-cal-hero{display:grid;grid-template-columns:1fr auto;gap:16px;border-top:6px solid #c0392b}
+.tax-cal-hero h1{margin:0 0 6px}
+.tax-cal-company{font-weight:700;font-size:18px;margin:0}
+.tax-cal-ids{margin:6px 0 0;opacity:.8;font-size:14px}
+.tax-cal-badges{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.tax-cal-badge{background:#c0392b;color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;letter-spacing:.04em}
+.tax-cal-badge2{border:1px solid #16a085;border-radius:999px;padding:4px 10px;font-size:12px}
+.tax-cal-lead{grid-column:1/-1;margin:4px 0 0;line-height:1.5}
+.tax-cal-years,.tax-cal-filters{display:flex;flex-wrap:wrap;gap:8px}
+.tax-cal-years button,.tax-cal-filters button{font:inherit;padding:8px 18px;border-radius:999px;border:1px solid #a6b2c1;background:var(--surface,#fff);color:inherit;cursor:pointer;font-weight:600}
+.tax-cal-years button[aria-pressed="true"]{background:#c0392b;border-color:#c0392b;color:#fff}
+.tax-cal-filters button[aria-pressed="true"]{background:#1f618d;border-color:#1f618d;color:#fff}
+.tax-cal-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tax-kpi{border-left:6px solid var(--k)}
+.tax-kpi p{margin:0}
+.tax-kpi .lbl{font-size:13px;opacity:.8}
+.tax-kpi .val{font-size:24px;font-weight:700;margin-top:4px;text-transform:capitalize;font-variant-numeric:tabular-nums}
+.tax-kpi .sub{font-size:12px;opacity:.75;margin-top:4px}
+.tax-cmp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tax-cmp{border:1px solid rgba(128,128,128,.25);border-radius:10px;padding:12px}
+.tax-cmp p{margin:0}
+.tax-cmp .lbl{font-weight:700}
+.tax-cmp-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}
+.tax-cmp .y{display:flex;flex-direction:column;font-size:12px;border-radius:8px;padding:8px 10px;color:#fff;flex:1;text-align:center}
+.tax-cmp .y b{font-size:17px;font-variant-numeric:tabular-nums}
+.tax-cmp .y.prev{background:#27ae60}
+.tax-cmp .y.cur{background:#c0392b}
+.tax-cmp .arrow{font-size:20px;opacity:.6}
+.tax-cmp .chg{font-size:13px;font-weight:700}
+.tax-cmp .chg.up{color:#c0392b}
+.tax-cmp .chg.down{color:#1e8449}
+.tax-cal-note{font-size:12px;opacity:.75;margin:10px 0 0;line-height:1.5}
+.tax-cal-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin-bottom:12px}
+.tax-cal-legend span{display:inline-flex;align-items:center;gap:6px}
+.tax-cal-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.tax-cal-legend i.previsto{border:2px dashed #b9770e;background:transparent}
+.tax-cal-months{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.tax-month{border:1px solid rgba(128,128,128,.25);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tax-month header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid rgba(128,128,128,.25);padding-bottom:6px}
+.tax-month .name{font-weight:700;text-transform:capitalize}
+.tax-month .tot{font-weight:700;font-variant-numeric:tabular-nums}
+.tax-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:11px;text-align:center}
+.tax-grid .wd{opacity:.6;font-size:10px}
+.tax-grid .d{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-radius:6px;font-variant-numeric:tabular-nums}
+.tax-grid .d.we{opacity:.5}
+.tax-grid .d.ev{color:#fff;font-weight:700;opacity:1}
+.tax-grid .d.prev{outline:2px dashed #b9770e;outline-offset:-2px;opacity:.75}
+.tax-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:12px}
+.tax-list li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px;align-items:center;padding:4px 6px;border-radius:6px;background:rgba(128,128,128,.08)}
+.tax-list li.previsto{border:1px dashed #b9770e;font-style:italic}
+.tax-list .dt{color:#fff;border-radius:4px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.tax-list .ds{min-width:0}
+.tax-list .ds b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tax-list .ds small{opacity:.7}
+.tax-list .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.tax-empty{font-size:12px;opacity:.6;margin:0}
+.tax-cal-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.tax-bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:220px}
+.tax-bar{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:4px}
+.tax-bar .stack{width:100%;display:flex;flex-direction:column-reverse;border-radius:4px 4px 0 0;overflow:hidden;min-height:2px}
+.tax-bar .stack i{display:block;width:100%}
+.tax-bar span{font-size:11px;opacity:.75}
+.tax-groups{display:flex;flex-direction:column;gap:10px}
+.tax-g{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:13px}
+.tax-g small{opacity:.6}
+.tax-g .vl{font-weight:700;font-variant-numeric:tabular-nums}
+.tax-g .bar{grid-column:1/-1;height:10px;border-radius:5px;background:rgba(128,128,128,.15);overflow:hidden}
+.tax-g .bar i{display:block;height:100%;border-radius:5px}
+.tax-table-wrap{overflow-x:auto}
+.tax-table{width:100%;border-collapse:collapse;min-width:640px;font-size:13px}
+.tax-table th,.tax-table td{padding:9px 8px;border-bottom:1px solid rgba(128,128,128,.25);text-align:left}
+.tax-table .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tax-table tfoot td{font-weight:700;border-top:2px solid currentColor;border-bottom:none}
+.tax-table .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+@media(max-width:640px){.tax-cal-hero{grid-template-columns:1fr}.tax-cal-badges{align-items:flex-start}.tax-cal .page-card{padding:14px}}

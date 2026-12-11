@@ -8,6 +8,7 @@ export const modulePaths = {
   tesouraria: '/tesouraria', aprovacoes: '/aprovacoes',
   dre: '/dre-gerencial', plano_contas: '/plano-contas',
   contabilidade: '/contabilidade', calendario: '/calendario-financeiro',
+  calendario_tributario: '/calendario-tributario',
   fluxo_caixa: '/fluxo-caixa', conciliacao: '/conciliacao-bancaria',
   documentos: '/documentos', usuarios: '/usuarios',
   auditoria: '/auditoria', utilitarios: '/utilitarios',
@@ -36,6 +37,7 @@ export const defaultRoles: Record<ModuleId, readonly string[]> = {
   contabilidade:['master','diretor','gerente','tesouraria'],
   calendario:['master','diretor','gerente','tesouraria'],
   fluxo_caixa:['master','diretor'],
+  calendario_tributario:['master','diretor'],
   conciliacao:['master','diretor','gerente','tesouraria'],
   conferencia_entradas:['master'],
   documentos:['master','diretor','gerente','tesouraria','operador'],
@@ -47,6 +49,7 @@ const ALL_ROLES = ['master','diretor','gerente','tesouraria','operador'] as cons
 const grantableRoles: Partial<Record<ModuleId, readonly string[]>> = {
   plano_contas: ALL_ROLES, ia: ALL_ROLES, conferencia_entradas: ALL_ROLES,
   fluxo_caixa: ['master','diretor','gerente','tesouraria'],
+  calendario_tributario: ALL_ROLES,
 }
 export const canGrant = (id: ModuleId, role: string) => (grantableRoles[id] ?? defaultRoles[id]).includes(role)
 const REINALDO = 'reinaldo@marquesemuller.adv.br'

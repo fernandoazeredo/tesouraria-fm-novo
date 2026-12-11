@@ -4,6 +4,7 @@ import {
   BookOpenCheck,
   Calculator,
   CalendarDays,
+  CalendarCheck,
   Wallet,
   CircleDollarSign,
   FileCheck2,
@@ -52,6 +53,7 @@ import { BankReconciliationPage } from './pages/BankReconciliationPage'
 import { IncomingCreditsPage } from './pages/IncomingCreditsPage'
 import { ExecutiveAiPage } from './pages/ExecutiveAiPage'
 import { FinancialCalendarPage } from './pages/FinancialCalendarPage'
+import { TaxCalendarPage } from './pages/TaxCalendarPage'
 import { CashFlowMonthlyPage } from './pages/CashFlowMonthlyPage'
 import { DreGerencialPageV2 } from './pages/DreGerencialPageV2'
 import { HowToPageEnhanced, TipsPageEnhanced } from './pages/HelpPagesEnhanced'
@@ -108,6 +110,7 @@ const menu: MenuItem[] = [
   { to: '/contabilidade', label: 'Contabilidade', icon: Calculator, roles: ['master', 'diretor', 'gerente', 'tesouraria'] },
   { to: '/calendario-financeiro', label: 'Calendário Financeiro', icon: CalendarDays, roles: ['master', 'diretor', 'gerente', 'tesouraria'] },
   { to: '/fluxo-caixa', label: 'Fluxo de Caixa', icon: Wallet, roles: ['master', 'diretor'] },
+  { to: '/calendario-tributario', label: 'Calendário Tributário e Contas a Pagar', icon: CalendarCheck, roles: ['master', 'diretor', 'gerente', 'tesouraria', 'operador'] },
   { to: '/conciliacao-bancaria', label: 'Conciliação Bancária', icon: Landmark, roles: ['master', 'diretor', 'gerente', 'tesouraria'] },
   { to: '/documentos', label: 'Arquivo de Documentos', icon: FolderArchive, roles: ['master', 'diretor', 'gerente', 'tesouraria', 'operador'] },
   { to: '/usuarios', label: 'Usuários', icon: Users, roles: ['master'] },
@@ -454,6 +457,7 @@ function AppShell() {
           <Route path="/plano-contas" element={guarded('/plano-contas', <AccountsPageFernando />)} />
           <Route path="/contabilidade" element={guarded('/contabilidade', <AccountingPageStorageV2 />)} />
           <Route path="/calendario-financeiro" element={guarded('/calendario-financeiro', <FinancialCalendarPage />)} />
+          <Route path="/calendario-tributario" element={guarded('/calendario-tributario', <TaxCalendarPage />)} />
           <Route path="/fluxo-caixa" element={guarded('/fluxo-caixa', <CashFlowMonthlyPage />)} />
           <Route path="/conciliacao-bancaria" element={guarded('/conciliacao-bancaria', <BankReconciliationPage />)} />
           <Route path="/conferencia-entradas" element={guarded('/conferencia-entradas', <IncomingCreditsPage />)} />

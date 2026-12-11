@@ -10,7 +10,7 @@ const labels: Record<ModuleId,string> = {
   dashboard:'Dashboard',despesas:'Despesas',receitas:'Receitas / Alvarás',repasse_alvaras:'Repasse de Alvarás',
   repasse_societario:'Repasse Societário',nota_fiscal:'Nota Fiscal',comissoes:'Comissões de Agentes',
   tesouraria:'Tesouraria — Recebimentos',aprovacoes:'Aprovações',dre:'DRE Gerencial',
-  plano_contas:'Plano de Contas',contabilidade:'Contabilidade',calendario:'Calendário Financeiro',
+  plano_contas:'Plano de Contas',contabilidade:'Contabilidade',calendario:'Calendário Financeiro',calendario_tributario:'Calendário Tributário e Contas a Pagar',
   fluxo_caixa:'Fluxo de Caixa',conciliacao:'Conciliação Bancária',conferencia_entradas:'Confirmação de Entradas',documentos:'Arquivo de Documentos',
   usuarios:'Usuários',auditoria:'Auditoria',utilitarios:'Utilitários',configuracoes:'Configurações',ia:'IA Executiva Privada',
 }
